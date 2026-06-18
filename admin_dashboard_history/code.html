@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CricPredict Pro | Admin Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Montserrat:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#2a2a2b",
+                    "surface-bright": "#3a393a",
+                    "primary-container": "#0a0e1a",
+                    "on-tertiary": "#053900",
+                    "secondary-container": "#00d2ff",
+                    "surface": "#131314",
+                    "tertiary-fixed-dim": "#2ae500",
+                    "on-primary-fixed": "#171b28",
+                    "on-primary": "#2c303d",
+                    "inverse-primary": "#5a5e6d",
+                    "inverse-surface": "#e5e2e3",
+                    "error-container": "#93000a",
+                    "primary": "#c3c6d7",
+                    "tertiary": "#2ae500",
+                    "on-primary-fixed-variant": "#434654",
+                    "outline-variant": "#46464c",
+                    "surface-container-lowest": "#0e0e0f",
+                    "on-error-container": "#ffdad6",
+                    "on-tertiary-fixed": "#022100",
+                    "on-surface": "#e5e2e3",
+                    "secondary-fixed": "#b6ebff",
+                    "secondary-fixed-dim": "#47d6ff",
+                    "error": "#ffb4ab",
+                    "surface-container-highest": "#353436",
+                    "tertiary-fixed": "#79ff5b",
+                    "on-secondary-container": "#00566a",
+                    "on-tertiary-container": "#178f00",
+                    "on-tertiary-fixed-variant": "#095300",
+                    "inverse-on-surface": "#313031",
+                    "tertiary-container": "#011200",
+                    "on-error": "#690005",
+                    "secondary": "#a5e7ff",
+                    "background": "#131314",
+                    "outline": "#909096",
+                    "surface-tint": "#c3c6d7",
+                    "surface-container-low": "#1c1b1c",
+                    "surface-dim": "#131314",
+                    "surface-variant": "#353436",
+                    "primary-fixed-dim": "#c3c6d7",
+                    "on-secondary-fixed-variant": "#004e60",
+                    "on-secondary": "#003543",
+                    "surface-container": "#201f20",
+                    "on-primary-container": "#777b8a",
+                    "on-secondary-fixed": "#001f28",
+                    "on-background": "#e5e2e3",
+                    "on-surface-variant": "#c7c6cc",
+                    "primary-fixed": "#dfe2f3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "card-padding": "20px",
+                    "container-margin": "24px",
+                    "base": "8px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Montserrat"],
+                    "body-md": ["Inter"],
+                    "data-tabular": ["Inter"],
+                    "display-lg": ["Montserrat"],
+                    "display-lg-mobile": ["Montserrat"],
+                    "label-caps": ["Inter"],
+                    "headline-sm": ["Montserrat"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "data-tabular": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0A0E1A; /* Layer 0 */
+            color: #E5E2E3;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(22, 27, 45, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            background: rgba(22, 27, 45, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.3);
+        }
+        .live-pulse {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.1); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md">
+<!-- Sidebar Shell -->
+<aside class="fixed left-0 top-0 h-full flex flex-col z-40 py-base bg-surface-container-lowest/80 dark:bg-surface-container-lowest/80 backdrop-blur-2xl border-r border-white/5 w-64 hidden md:flex">
+<div class="px-6 mb-10">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">analytics</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-on-surface">CricPredict</h1>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant/60">Precision Analytics</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary-container/20 text-secondary-fixed-dim border-r-4 border-secondary-fixed-dim font-bold transition-transform duration-200 brightness-125" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-caps text-label-caps uppercase">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">calculate</span>
+<span class="font-label-caps text-label-caps uppercase">DLS Calculator</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">query_stats</span>
+<span class="font-label-caps text-label-caps uppercase">Live Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">person_search</span>
+<span class="font-label-caps text-label-caps uppercase">Player Stats</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">stadium</span>
+<span class="font-label-caps text-label-caps uppercase">Venue Insights</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-caps text-label-caps uppercase">Reports</span>
+</a>
+</nav>
+<div class="px-4 mt-auto pt-6 border-t border-white/5 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-caps text-label-caps uppercase">Help Center</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-caps text-label-caps uppercase">Log Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 min-h-screen">
+<!-- Top Nav Bar Shell -->
+<header class="flex justify-between items-center w-full px-container-margin h-16 sticky top-0 z-50 bg-surface/70 dark:bg-surface/70 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(0,210,255,0.1)]">
+<div class="flex items-center gap-8">
+<span class="font-headline-md text-headline-md font-extrabold text-secondary-fixed-dim tracking-tighter">CricPredict Pro</span>
+<nav class="hidden lg:flex gap-6">
+<a class="text-on-surface-variant/70 hover:text-on-surface font-label-caps text-label-caps uppercase" href="#">Live Matches</a>
+<a class="text-on-surface-variant/70 hover:text-on-surface font-label-caps text-label-caps uppercase" href="#">Series</a>
+<a class="text-on-surface-variant/70 hover:text-on-surface font-label-caps text-label-caps uppercase" href="#">Rankings</a>
+<a class="text-on-surface-variant/70 hover:text-on-surface font-label-caps text-label-caps uppercase" href="#">Archive</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant/50">search</span>
+<input class="bg-white/5 border border-white/10 rounded-full pl-10 pr-4 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-secondary-container w-64 transition-all" placeholder="Search predictions..." type="text"/>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/5 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-secondary-fixed-dim">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/5 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-secondary-fixed-dim">settings</span>
+</button>
+<div class="w-10 h-10 rounded-full border-2 border-secondary-fixed-dim p-0.5 ml-2 overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover rounded-full" data-alt="A professional headshot of a senior data analyst in a modern office, wearing a dark blazer and a neutral expression. The lighting is crisp and cool-toned, reflecting a sophisticated corporate tech environment with a shallow depth of field, blurring the high-tech glowing computer monitors in the background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1x2U6qlqRT1EXu-x0LqXdQxeAhgpOC6UPd9rN8f_K2uA8_TLgp24uU99BmUCZ4jXVKX4qBci-w739rur4MnHnZkkIQuf3__7164hYPUy7mT4p9Tn7p65S_tNK47aWEswLdcxqYgU2pMMO_YohLEXl1jn3rC6dDxgziTbcqqpjdPX8l1uzJ7j-FnKaa2y_hvinxcPiI-9JSSBnvQgmRgpNRDfq5T9IBJMZV8i6LaycvLnHW0_hExbvXWftLBc5AuZeIIS-vysYAxd4"/>
+</div>
+</div>
+</header>
+<div class="p-container-margin">
+<!-- Hero Stats Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-8">
+<div class="glass-card rounded-xl p-card-padding relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary-container/10 blur-[50px] -mr-16 -mt-16 group-hover:bg-secondary-container/20 transition-colors"></div>
+<p class="font-label-caps text-label-caps text-on-surface-variant/70 uppercase mb-2">Total Predictions</p>
+<div class="flex items-end gap-3">
+<h2 class="font-display-lg text-display-lg text-on-surface">12,450</h2>
+<span class="text-tertiary font-bold flex items-center mb-2">
+<span class="material-symbols-outlined text-[18px]">trending_up</span> 8%
+                        </span>
+</div>
+<div class="mt-4 h-1 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container w-3/4 shadow-[0_0_8px_#00d2ff]"></div>
+</div>
+</div>
+<div class="glass-card rounded-xl p-card-padding relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary-container/10 blur-[50px] -mr-16 -mt-16 group-hover:bg-secondary-container/20 transition-colors"></div>
+<p class="font-label-caps text-label-caps text-on-surface-variant/70 uppercase mb-2">Active Users</p>
+<div class="flex items-end gap-3">
+<h2 class="font-display-lg text-display-lg text-on-surface">890</h2>
+<span class="text-tertiary font-bold flex items-center mb-2">
+<span class="material-symbols-outlined text-[18px]">group</span>
+</span>
+</div>
+<div class="flex -space-x-2 mt-4">
+<div class="w-8 h-8 rounded-full border border-surface bg-surface-container"></div>
+<div class="w-8 h-8 rounded-full border border-surface bg-surface-container-high"></div>
+<div class="w-8 h-8 rounded-full border border-surface bg-surface-bright"></div>
+<div class="w-8 h-8 rounded-full border border-surface bg-secondary-container flex items-center justify-center text-[10px] font-bold text-primary-container">+887</div>
+</div>
+</div>
+<div class="glass-card rounded-xl p-card-padding relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-tertiary-fixed-dim/10 blur-[50px] -mr-16 -mt-16"></div>
+<p class="font-label-caps text-label-caps text-on-surface-variant/70 uppercase mb-2">Global Accuracy</p>
+<div class="flex items-end gap-3">
+<h2 class="font-display-lg text-display-lg text-secondary-fixed-dim">92%</h2>
+<span class="bg-tertiary-container text-tertiary px-2 py-0.5 rounded text-[10px] font-bold mb-3 uppercase tracking-tighter">ELITE</span>
+</div>
+<div class="flex items-center gap-2 mt-4 text-on-surface-variant/60 text-xs">
+<span class="material-symbols-outlined text-sm">info</span> Based on last 1,000 matches
+                    </div>
+</div>
+</div>
+<!-- Dashboard Content Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-gutter">
+<!-- Main Table Section -->
+<div class="lg:col-span-3 space-y-6">
+<div class="glass-card rounded-xl overflow-hidden">
+<!-- Table Header/Filters -->
+<div class="p-6 border-b border-white/5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+<div>
+<h3 class="font-headline-sm text-headline-sm">Recent Predictions</h3>
+<p class="text-on-surface-variant/60 text-sm">Real-time tracking of DLS model performance</p>
+</div>
+<div class="flex gap-3 w-full sm:w-auto">
+<select class="bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-on-surface focus:ring-secondary-container font-label-caps">
+<option>Venue: All</option>
+<option>Lord's Cricket Ground</option>
+<option>MCG, Melbourne</option>
+<option>Wankhede Stadium</option>
+</select>
+<select class="bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-on-surface focus:ring-secondary-container font-label-caps">
+<option>Team: All</option>
+<option>India</option>
+<option>Australia</option>
+<option>England</option>
+</select>
+</div>
+</div>
+<!-- Prediction Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-white/5">
+<tr>
+<th class="px-6 py-4 font-label-caps text-label-caps text-on-surface-variant/70 uppercase">Match Name</th>
+<th class="px-6 py-4 font-label-caps text-label-caps text-on-surface-variant/70 uppercase">Predicted Score</th>
+<th class="px-6 py-4 font-label-caps text-label-caps text-on-surface-variant/70 uppercase">Actual Score</th>
+<th class="px-6 py-4 font-label-caps text-label-caps text-on-surface-variant/70 uppercase">Accuracy %</th>
+<th class="px-6 py-4 font-label-caps text-label-caps text-on-surface-variant/70 uppercase">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/5">
+<tr class="hover:bg-white/[0.02] transition-colors">
+<td class="px-6 py-4">
+<div class="font-bold">IND vs AUS</div>
+<div class="text-xs text-on-surface-variant/60">ODI Series - Wankhede</div>
+</td>
+<td class="px-6 py-4 font-data-tabular text-data-tabular">342/6 (50.0)</td>
+<td class="px-6 py-4 font-data-tabular text-data-tabular">338/9 (50.0)</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="text-tertiary-fixed-dim font-bold">98.8%</span>
+<div class="w-12 h-1 bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-fixed-dim w-[98%]"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="bg-tertiary-container/30 text-tertiary text-[10px] font-bold px-2 py-1 rounded border border-tertiary/20">SETTLED</span>
+</td>
+</tr>
+<tr class="hover:bg-white/[0.02] transition-colors">
+<td class="px-6 py-4">
+<div class="font-bold">ENG vs NZ</div>
+<div class="text-xs text-on-surface-variant/60">T20 World Cup - MCG</div>
+</td>
+<td class="px-6 py-4 font-data-tabular text-data-tabular">185/4 (20.0)</td>
+<td class="px-6 py-4 font-data-tabular text-data-tabular">191/3 (19.2)</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="text-tertiary-fixed-dim font-bold">94.2%</span>
+<div class="w-12 h-1 bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-fixed-dim w-[94%]"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="bg-tertiary-container/30 text-tertiary text-[10px] font-bold px-2 py-1 rounded border border-tertiary/20">SETTLED</span>
+</td>
+</tr>
+<tr class="hover:bg-white/[0.02] transition-colors">
+<td class="px-6 py-4">
+<div class="font-bold">RSA vs PAK</div>
+<div class="text-xs text-on-surface-variant/60">Test Match - Cape Town</div>
+</td>
+<td class="px-6 py-4 font-data-tabular text-data-tabular">280 (1st Inn)</td>
+<td class="px-6 py-4 font-data-tabular text-data-tabular">--</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="text-secondary-fixed-dim font-bold">Live</span>
+<div class="w-12 h-1 bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-secondary-fixed-dim w-1/2 animate-pulse"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="bg-secondary-container/10 text-secondary-container text-[10px] font-bold px-2 py-1 rounded border border-secondary-container/30 flex items-center gap-1 w-fit">
+<span class="w-1.5 h-1.5 bg-secondary-container rounded-full live-pulse"></span> LIVE
+                                            </span>
+</td>
+</tr>
+<tr class="hover:bg-white/[0.02] transition-colors">
+<td class="px-6 py-4">
+<div class="font-bold">IND vs SL</div>
+<div class="text-xs text-on-surface-variant/60">ODI - Eden Gardens</div>
+</td>
+<td class="px-6 py-4 font-data-tabular text-data-tabular">295/8 (DLS)</td>
+<td class="px-6 py-4 font-data-tabular text-data-tabular">260/7 (42.0)</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="text-tertiary-fixed-dim font-bold">89.5%</span>
+<div class="w-12 h-1 bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-fixed-dim w-[89%]"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="bg-[#FF8C00]/10 text-[#FF8C00] text-[10px] font-bold px-2 py-1 rounded border border-[#FF8C00]/30 uppercase">Rain Delay</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 border-t border-white/5 flex justify-center">
+<button class="text-secondary-fixed-dim font-label-caps text-label-caps hover:underline uppercase py-2">View All History</button>
+</div>
+</div>
+</div>
+<!-- Sidebar Widgets -->
+<div class="space-y-6">
+<!-- Database Health Widget -->
+<div class="glass-card rounded-xl p-card-padding">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-headline-sm text-headline-sm">System Health</h3>
+<span class="material-symbols-outlined text-tertiary text-sm live-pulse">check_circle</span>
+</div>
+<div class="space-y-4">
+<div class="p-3 bg-white/5 rounded-lg border border-white/5 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary-fixed-dim">database</span>
+<span class="font-label-caps text-label-caps uppercase">MySQL Prediction DB</span>
+</div>
+<span class="text-tertiary font-bold text-xs uppercase">Online</span>
+</div>
+<div class="p-3 bg-white/5 rounded-lg border border-white/5 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary-fixed-dim">api</span>
+<span class="font-label-caps text-label-caps uppercase">Opta Sports API</span>
+</div>
+<span class="text-tertiary font-bold text-xs uppercase">Connected</span>
+</div>
+<div class="p-3 bg-white/5 rounded-lg border border-white/5 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary-fixed-dim">memory</span>
+<span class="font-label-caps text-label-caps uppercase">Compute Engine</span>
+</div>
+<span class="text-tertiary font-bold text-xs uppercase">Optimal</span>
+</div>
+</div>
+<div class="mt-6 flex flex-col gap-2">
+<div class="flex justify-between text-xs text-on-surface-variant/60">
+<span>API Latency</span>
+<span>42ms</span>
+</div>
+<div class="w-full h-1 bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container w-1/5"></div>
+</div>
+</div>
+</div>
+<!-- Global Accuracy Chart (Simplified visualization) -->
+<div class="glass-card rounded-xl p-card-padding">
+<h3 class="font-headline-sm text-headline-sm mb-4">Model Trend</h3>
+<div class="relative h-32 flex items-end justify-between gap-1">
+<div class="w-full bg-secondary-container/20 h-1/2 rounded-t hover:bg-secondary-container transition-colors cursor-pointer" title="Mon: 84%"></div>
+<div class="w-full bg-secondary-container/20 h-2/3 rounded-t hover:bg-secondary-container transition-colors cursor-pointer" title="Tue: 88%"></div>
+<div class="w-full bg-secondary-container/20 h-3/4 rounded-t hover:bg-secondary-container transition-colors cursor-pointer" title="Wed: 90%"></div>
+<div class="w-full bg-secondary-container/20 h-full rounded-t hover:bg-secondary-container transition-colors cursor-pointer" title="Thu: 92%"></div>
+<div class="w-full bg-secondary-container/20 h-[85%] rounded-t hover:bg-secondary-container transition-colors cursor-pointer" title="Fri: 91%"></div>
+<div class="w-full bg-secondary-container/20 h-[95%] rounded-t hover:bg-secondary-container transition-colors cursor-pointer" title="Sat: 94%"></div>
+<div class="w-full bg-secondary-container/20 h-full rounded-t hover:bg-secondary-container transition-colors cursor-pointer" title="Sun: 92%"></div>
+</div>
+<div class="flex justify-between mt-2 text-[10px] text-on-surface-variant/50 uppercase font-bold tracking-widest">
+<span>M</span>
+<span>T</span>
+<span>W</span>
+<span>T</span>
+<span>F</span>
+<span>S</span>
+<span>S</span>
+</div>
+</div>
+<!-- CTA -->
+<button class="w-full bg-secondary-container text-primary-container font-bold py-4 rounded-xl flex items-center justify-center gap-2 hover:brightness-110 active:scale-95 transition-all neon-glow">
+<span class="material-symbols-outlined">add_circle</span>
+                        RUN NEW DLS SIMULATION
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Mobile Nav Bar Shell -->
+<footer class="md:hidden fixed bottom-0 left-0 w-full h-16 bg-surface/90 backdrop-blur-xl border-t border-white/10 z-50 flex items-center justify-around px-4">
+<button class="flex flex-col items-center gap-1 text-secondary-fixed-dim">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-[10px] font-label-caps">HOME</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant/70">
+<span class="material-symbols-outlined">calculate</span>
+<span class="text-[10px] font-label-caps">DLS</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant/70">
+<span class="material-symbols-outlined">query_stats</span>
+<span class="text-[10px] font-label-caps">LIVE</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant/70">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-label-caps">PROFILE</span>
+</button>
+</footer>
+<script>
+        // Micro-interactions for database health pulsing or table row highlights
+        document.querySelectorAll('tbody tr').forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.style.boxShadow = 'inset 4px 0 0 #00d2ff';
+            });
+            row.addEventListener('mouseleave', () => {
+                row.style.boxShadow = 'none';
+            });
+        });
+
+        // Simple mock for "Run Simulation"
+        const ctaBtn = document.querySelector('button.neon-glow');
+        ctaBtn.addEventListener('click', () => {
+            const originalText = ctaBtn.innerHTML;
+            ctaBtn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> COMPUTING...';
+            ctaBtn.style.opacity = '0.7';
+            setTimeout(() => {
+                ctaBtn.innerHTML = originalText;
+                ctaBtn.style.opacity = '1';
+                alert('Simulation results queued for processing.');
+            }, 1500);
+        });
+    </script>
+</body></html>

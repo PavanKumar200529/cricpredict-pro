@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CricPredict Pro | Cricket Analytics Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(22, 27, 45, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            background: rgba(22, 27, 45, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .glow-accent {
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.15);
+        }
+        .pulse-live {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        body {
+            background-color: #0a0e1a;
+            color: #e5e2e3;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0e0e0f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #434654;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#2a2a2b",
+                        "surface-bright": "#3a393a",
+                        "primary-container": "#0a0e1a",
+                        "on-tertiary": "#053900",
+                        "secondary-container": "#00d2ff",
+                        "surface": "#131314",
+                        "tertiary-fixed-dim": "#2ae500",
+                        "on-primary-fixed": "#171b28",
+                        "on-primary": "#2c303d",
+                        "inverse-primary": "#5a5e6d",
+                        "inverse-surface": "#e5e2e3",
+                        "error-container": "#93000a",
+                        "primary": "#c3c6d7",
+                        "tertiary": "#2ae500",
+                        "on-primary-fixed-variant": "#434654",
+                        "outline-variant": "#46464c",
+                        "surface-container-lowest": "#0e0e0f",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#022100",
+                        "on-surface": "#e5e2e3",
+                        "secondary-fixed": "#b6ebff",
+                        "secondary-fixed-dim": "#47d6ff",
+                        "error": "#ffb4ab",
+                        "surface-container-highest": "#353436",
+                        "tertiary-fixed": "#79ff5b",
+                        "on-secondary-container": "#00566a",
+                        "on-tertiary-container": "#178f00",
+                        "on-tertiary-fixed-variant": "#095300",
+                        "inverse-on-surface": "#313031",
+                        "tertiary-container": "#011200",
+                        "on-error": "#690005",
+                        "secondary": "#a5e7ff",
+                        "background": "#131314",
+                        "outline": "#909096",
+                        "surface-tint": "#c3c6d7",
+                        "surface-container-low": "#1c1b1c",
+                        "surface-dim": "#131314",
+                        "surface-variant": "#353436",
+                        "primary-fixed-dim": "#c3c6d7",
+                        "on-secondary-fixed-variant": "#004e60",
+                        "on-secondary": "#003543",
+                        "surface-container": "#201f20",
+                        "on-primary-container": "#777b8a",
+                        "on-secondary-fixed": "#001f28",
+                        "on-background": "#e5e2e3",
+                        "on-surface-variant": "#c7c6cc",
+                        "primary-fixed": "#dfe2f3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "card-padding": "20px",
+                        "container-margin": "24px",
+                        "base": "8px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Montserrat"],
+                        "body-md": ["Inter"],
+                        "data-tabular": ["Inter"],
+                        "display-lg": ["Montserrat"],
+                        "label-caps": ["Inter"],
+                        "headline-sm": ["Montserrat"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-body-md text-on-surface bg-primary-container overflow-x-hidden">
+<!-- TopNavBar Implementation -->
+<header class="flex justify-between items-center w-full px-container-margin h-16 sticky top-0 z-50 bg-surface/70 dark:bg-surface/70 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(0,210,255,0.1)]">
+<div class="flex items-center gap-base">
+<span class="font-headline-md text-headline-md font-extrabold text-secondary-fixed-dim tracking-tighter">CricPredict Pro</span>
+</div>
+<nav class="hidden md:flex gap-8 items-center h-full">
+<a class="font-label-caps text-label-caps text-on-surface-variant/70 hover:text-on-surface transition-all duration-300" href="#">Live Matches</a>
+<a class="font-label-caps text-label-caps text-secondary-fixed-dim border-b-2 border-secondary-fixed-dim pb-1 transition-all duration-300" href="#">Series</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant/70 hover:text-on-surface transition-all duration-300" href="#">Rankings</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant/70 hover:text-on-surface transition-all duration-300" href="#">Archive</a>
+</nav>
+<div class="flex items-center gap-4">
+<div class="hidden lg:flex items-center bg-white/5 border border-white/10 rounded-full px-4 py-1">
+<span class="material-symbols-outlined text-on-surface-variant/50 text-sm">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm text-on-surface w-40" placeholder="Search analytics..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-secondary-fixed-dim transition-colors">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-secondary-fixed-dim transition-colors">settings</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-secondary-fixed-dim/30">
+<img alt="User Profile" data-alt="A close-up high-definition portrait of a professional sports analyst in a dark studio setting. The lighting is moody and focused, with electric blue rim light highlighting his silhouette against a deep navy background. The overall style is clean and high-fidelity, matching a premium sports broadcasting aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgQDdahAMcLRmuon3V4POzYxgX2MtSahU_s19prexJpJV4Nl2NelwUvGa8V1IuqzdxTyNG176Q8IMal5JT3onA7MlRmHRge7unqo5xlNdxDPArOdZzZqfS1h-t_w8_RDYd9dKCqy7dYCPmgwBTK_onnWp7A7-073c3ku_b0Ao4NS6fLrRAL6VEm1BIa3TsKuFwQKMhBhaODrRXEW1Ws2GFL_l7brD8jk1B6Ii_rhgO5j8weDsffMEBQEWb8TwNScijvMl84ylmDwJy"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar Implementation -->
+<aside class="fixed left-0 top-0 h-full flex flex-col z-40 py-base bg-surface-container-lowest/80 dark:bg-surface-container-lowest/80 backdrop-blur-2xl border-r border-white/5 w-64 hidden xl:flex pt-20">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-secondary-container/20 flex items-center justify-center border border-secondary-fixed-dim/20">
+<span class="material-symbols-outlined text-secondary-fixed-dim">analytics</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface leading-tight">CricPredict</h2>
+<p class="font-label-caps text-[10px] tracking-widest text-on-surface-variant/60">PRECISION ANALYTICS</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-1 px-3">
+<a class="flex items-center gap-4 px-4 py-3 bg-secondary-container/20 text-secondary-fixed-dim border-r-4 border-secondary-fixed-dim font-bold transition-transform duration-200 hover:translate-x-1 brightness-125" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-caps text-label-caps">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">calculate</span>
+<span class="font-label-caps text-label-caps">DLS Calculator</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">query_stats</span>
+<span class="font-label-caps text-label-caps">Live Analytics</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">person_search</span>
+<span class="font-label-caps text-label-caps">Player Stats</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">stadium</span>
+<span class="font-label-caps text-label-caps">Venue Insights</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-caps text-label-caps">Reports</span>
+</a>
+</div>
+<div class="mt-auto px-6 mb-8">
+<button class="w-full py-3 bg-secondary-container text-on-secondary-container font-bold rounded flex items-center justify-center gap-2 shadow-lg shadow-secondary-container/20 hover:brightness-110 active:scale-95 transition-all">
+<span class="material-symbols-outlined">add</span>
+<span class="font-label-caps text-label-caps">New Prediction</span>
+</button>
+</div>
+<div class="border-t border-white/5 px-3 py-4">
+<a class="flex items-center gap-4 px-4 py-2 text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-caps text-label-caps">Help Center</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-2 text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-caps text-label-caps">Log Out</span>
+</a>
+</div>
+</aside>
+<main class="xl:ml-64 p-container-margin pt-8 max-w-[1440px] mx-auto min-h-screen">
+<!-- Header Section -->
+<div class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<span class="px-2 py-0.5 bg-tertiary/20 text-tertiary-fixed-dim border border-tertiary/30 rounded text-[10px] font-bold pulse-live">LIVE NOW</span>
+<span class="text-on-surface-variant/60 font-label-caps text-label-caps">PREVIEW MODE</span>
+</div>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface">Match Analysis <span class="text-secondary-fixed-dim">Engine</span></h1>
+</div>
+<div class="flex items-center gap-4 glass-card px-6 py-4 rounded-xl">
+<div class="text-right">
+<p class="font-label-caps text-[10px] text-on-surface-variant">NEXT REFRESH</p>
+<p class="font-data-tabular text-data-tabular text-secondary-fixed-dim">00:42 SEC</p>
+</div>
+<div class="w-px h-10 bg-white/10"></div>
+<button class="material-symbols-outlined text-secondary-fixed-dim hover:rotate-180 transition-transform duration-500">refresh</button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Section 1: Match Setup (Bento Item 1) -->
+<div class="lg:col-span-8 space-y-gutter">
+<div class="glass-card rounded-2xl p-card-padding overflow-hidden relative">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary-fixed-dim/5 blur-3xl -mr-16 -mt-16"></div>
+<div class="flex items-center justify-between mb-8">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-fixed-dim">stadium</span>
+<h3 class="font-headline-sm text-headline-sm">Match Setup</h3>
+</div>
+<div class="flex gap-2">
+<span class="bg-white/5 text-on-surface-variant/80 px-3 py-1 rounded-full text-[10px] font-bold border border-white/5">T20 WORLD CUP</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 relative">
+<!-- Divider Line -->
+<div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-white/10 to-transparent transform -translate-x-1/2"></div>
+<!-- Team India -->
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-16 h-12 rounded bg-blue-900 border border-white/10 flex items-center justify-center overflow-hidden">
+<img alt="India Flag" class="w-full h-full object-cover" data-alt="A stylized, cinematic close-up of the Indian national flag waving subtly. The lighting is cinematic with high-contrast shadows and glowing electric blue accents that emphasize the texture of the fabric. The overall mood is patriotic yet tech-focused, fitting for a professional cricket analytics dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhtf5YLdY_NJSfx7uWndBMk_yY0sBKwzYQpHYYS7_9NY6KAVD716own9pKs5VzfMgJjDNoaRY7ZI-n1-USG-WEiWeYrU7v4pP-Td2dbdEjzNgmw09CTYn02fLLEG0wvJkLDSgAwwGRJbtakOWvqtvG9MTae_YOGE_MBM4i3skQFvC3HTNSxNU1I4zVTvvcqPUZ8HjxgHBGv0ydOdtoSLpsoLMWNr-iTpe0TgNe1NcpqIM7Oslf3l47bkJuPbtr7Vw0WlQNBDnt7f5s"/>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant">TEAM A</p>
+<h4 class="font-headline-md text-headline-md">India</h4>
+</div>
+</div>
+<div class="text-right">
+<p class="font-label-caps text-[10px] text-on-surface-variant">ICC RANK</p>
+<p class="font-display-lg text-2xl text-secondary-fixed-dim">#1</p>
+</div>
+</div>
+<div class="bg-white/5 rounded-xl p-4 border border-white/5">
+<div class="flex justify-between items-end mb-2">
+<span class="font-label-caps text-[10px] text-on-surface-variant">WIN PROBABILITY</span>
+<span class="font-data-tabular text-lg text-on-surface">62%</span>
+</div>
+<div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-secondary-fixed-dim glow-accent" style="width: 62%"></div>
+</div>
+</div>
+</div>
+<!-- Team Australia -->
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-16 h-12 rounded bg-blue-800 border border-white/10 flex items-center justify-center overflow-hidden">
+<img alt="Australia Flag" class="w-full h-full object-cover" data-alt="A cinematic and artistic rendering of the Australian national flag with a focus on its distinct star patterns. The image is bathed in deep navy and vibrant cyan lighting, creating a high-tech, modern look. The fabric texture is detailed, and the overall aesthetic is sleek and professional for a premium data platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuACdzrprx9CBFr_LyFNIZqHH9BzwNfhAU-rjRHhoUxq1eYoC8s2St9lagh_oEUyOP6acICQyhESNmGiFkcmD6xVIRl6XgQfDbayJYBDgjfbu9_2EvpIe7DcMArpOR1u7lV_vwDWHD9NmxD6cEo0NeSit5CtpI5mWHhOdh_adVce9ZEA_FvpYaqXNiC3ysgXhvajwpEQ0XJLEbKxGNCPsr_horhg_UGPRYNXlbSMQ3R331ETx_owPUYnohWp5lYOOFtJ8bEd7PM4iszY"/>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant">TEAM B</p>
+<h4 class="font-headline-md text-headline-md">Australia</h4>
+</div>
+</div>
+<div class="text-right">
+<p class="font-label-caps text-[10px] text-on-surface-variant">ICC RANK</p>
+<p class="font-display-lg text-2xl text-secondary-fixed-dim">#2</p>
+</div>
+</div>
+<div class="bg-white/5 rounded-xl p-4 border border-white/5">
+<div class="flex justify-between items-end mb-2">
+<span class="font-label-caps text-[10px] text-on-surface-variant">WIN PROBABILITY</span>
+<span class="font-data-tabular text-lg text-on-surface">38%</span>
+</div>
+<div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-on-surface-variant/30" style="width: 38%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Venue Stats -->
+<div class="mt-8 pt-8 border-t border-white/10 grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="col-span-1">
+<p class="font-label-caps text-[10px] text-on-surface-variant mb-2">VENUE SELECTION</p>
+<div class="flex items-center gap-3 text-secondary-fixed-dim font-bold">
+<span class="material-symbols-outlined">location_on</span>
+<span>Wankhede Stadium</span>
+</div>
+</div>
+<div class="flex justify-between items-center bg-white/5 p-4 rounded-xl">
+<div>
+<p class="font-label-caps text-[10px] text-on-surface-variant">AVG 1ST INNINGS</p>
+<p class="font-headline-sm text-headline-sm">185</p>
+</div>
+<span class="material-symbols-outlined text-white/10 text-4xl">trending_up</span>
+</div>
+<div class="flex justify-between items-center bg-white/5 p-4 rounded-xl">
+<div>
+<p class="font-label-caps text-[10px] text-on-surface-variant">WIN % BATTING 1ST</p>
+<p class="font-headline-sm text-headline-sm">55%</p>
+</div>
+<span class="material-symbols-outlined text-white/10 text-4xl">sports_cricket</span>
+</div>
+</div>
+</div>
+<!-- Section 3: Live Prediction (Bento Item 2) -->
+<div class="glass-card rounded-2xl p-card-padding">
+<div class="flex items-center justify-between mb-8">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-fixed-dim">monitoring</span>
+<h3 class="font-headline-sm text-headline-sm">Live Prediction Engine</h3>
+</div>
+<div class="flex items-center gap-4">
+<div class="text-right">
+<p class="font-label-caps text-[10px] text-on-surface-variant">CONFIDENCE</p>
+<p class="font-data-tabular text-tertiary-fixed-dim">88%</p>
+</div>
+<div class="w-12 h-12 rounded-full border-2 border-tertiary-fixed-dim flex items-center justify-center font-bold text-xs">
+                                88%
+                            </div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-8">
+<div class="md:col-span-1 bg-secondary-container/10 border border-secondary-container/20 rounded-2xl p-6">
+<p class="font-label-caps text-label-caps text-secondary-fixed-dim mb-1">CURRENT SCORE</p>
+<h2 class="font-display-lg text-4xl text-on-surface">125/3</h2>
+<p class="font-body-md text-on-surface-variant">(15.2 Overs)</p>
+<div class="mt-4 flex items-center gap-2 text-tertiary-fixed-dim text-sm">
+<span class="material-symbols-outlined text-sm">arrow_upward</span>
+<span>+8.15 RPO</span>
+</div>
+</div>
+<div class="md:col-span-2 bg-white/5 rounded-2xl p-6 flex flex-col justify-center">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-4">PROJECTED SCORE RANGE</p>
+<div class="flex items-end gap-2">
+<span class="font-display-lg text-5xl text-on-surface">185</span>
+<span class="text-on-surface-variant text-2xl mb-2">—</span>
+<span class="font-display-lg text-5xl text-on-surface">195</span>
+</div>
+<div class="w-full h-4 bg-white/5 rounded-full mt-6 relative overflow-hidden">
+<div class="absolute h-full bg-gradient-to-r from-secondary-fixed-dim/20 via-secondary-fixed-dim to-secondary-fixed-dim/20 w-1/3 left-1/3 blur-[2px]"></div>
+<!-- Range Slider Thumb (Visual Only) -->
+<div class="absolute w-4 h-4 bg-white rounded-full border-2 border-secondary-fixed-dim shadow-[0_0_10px_#00d2ff] left-[55%] -ml-2"></div>
+</div>
+</div>
+</div>
+<!-- Charts Area -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="h-48 bg-white/5 border border-white/5 rounded-xl p-4 flex flex-col">
+<p class="font-label-caps text-[10px] text-on-surface-variant mb-4">RUN RATE GRAPH (WORM)</p>
+<div class="flex-grow flex items-end gap-1">
+<!-- Mock Graph Bars -->
+<div class="w-full bg-secondary-fixed-dim/40 h-[20%] rounded-t"></div>
+<div class="w-full bg-secondary-fixed-dim/40 h-[35%] rounded-t"></div>
+<div class="w-full bg-secondary-fixed-dim/40 h-[30%] rounded-t"></div>
+<div class="w-full bg-secondary-fixed-dim/40 h-[45%] rounded-t"></div>
+<div class="w-full bg-secondary-fixed-dim/40 h-[60%] rounded-t"></div>
+<div class="w-full bg-secondary-fixed-dim/60 h-[55%] rounded-t"></div>
+<div class="w-full bg-secondary-fixed-dim/80 h-[75%] rounded-t relative">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-secondary-fixed-dim text-[#001f28] text-[8px] font-bold px-1 rounded">LIVE</div>
+</div>
+<div class="w-full bg-white/5 h-[80%] rounded-t"></div>
+<div class="w-full bg-white/5 h-[85%] rounded-t"></div>
+</div>
+</div>
+<div class="h-48 bg-white/5 border border-white/5 rounded-xl p-4 flex flex-col">
+<p class="font-label-caps text-[10px] text-on-surface-variant mb-4">WICKET IMPACT MATRIX</p>
+<div class="flex-grow flex items-center justify-center relative">
+<div class="w-32 h-32 rounded-full border-4 border-dashed border-white/10 flex items-center justify-center">
+<div class="w-16 h-16 rounded-full bg-error/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+</div>
+<div class="absolute top-2 right-2 bg-error/10 text-error text-[10px] px-2 py-1 rounded border border-error/20 font-bold">HIGH RISK OVER</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 2: Weather Impact (Bento Item 3) -->
+<div class="lg:col-span-4 space-y-gutter">
+<div class="glass-card rounded-2xl p-card-padding flex flex-col h-full">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-secondary-fixed-dim">cloudy_snowing</span>
+<h3 class="font-headline-sm text-headline-sm">Atmospheric Data</h3>
+</div>
+<div class="relative mb-8">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant/50">search</span>
+<input class="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-4 focus:ring-secondary-fixed-dim focus:border-secondary-fixed-dim text-on-surface transition-all" type="text" value="Mumbai"/>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-8">
+<div class="bg-white/5 p-4 rounded-xl border border-white/5">
+<p class="font-label-caps text-[10px] text-on-surface-variant">TEMP</p>
+<p class="font-headline-md text-headline-md">29°C</p>
+</div>
+<div class="bg-white/5 p-4 rounded-xl border border-white/5">
+<p class="font-label-caps text-[10px] text-on-surface-variant">HUMIDITY</p>
+<p class="font-headline-md text-headline-md">70%</p>
+</div>
+<div class="bg-white/5 p-4 rounded-xl border border-white/5">
+<p class="font-label-caps text-[10px] text-on-surface-variant">RAIN PROB.</p>
+<p class="font-headline-md text-headline-md text-secondary-fixed-dim">15%</p>
+</div>
+<div class="bg-white/5 p-4 rounded-xl border border-white/5">
+<p class="font-label-caps text-[10px] text-on-surface-variant">WIND SPEED</p>
+<p class="font-headline-md text-headline-md">12km/h</p>
+</div>
+</div>
+<div class="flex-grow">
+<div class="bg-secondary-container/5 rounded-2xl p-6 border border-secondary-container/10 text-center relative overflow-hidden">
+<div class="absolute -bottom-4 -left-4 w-24 h-24 bg-tertiary-fixed-dim/10 blur-2xl rounded-full"></div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-4">WEATHER IMPACT SCORE</p>
+<div class="text-6xl font-display-lg text-tertiary-fixed-dim mb-2">8.5<span class="text-2xl text-on-surface-variant/40">/10</span></div>
+<p class="text-sm text-tertiary-fixed-dim font-bold mb-4">FAVORABLE FOR BATTING</p>
+<p class="text-xs text-on-surface-variant leading-relaxed">High humidity expected to reduce swing later in the evening. Heavy dew factor predicted after 8:00 PM IST.</p>
+</div>
+</div>
+<div class="mt-8">
+<button class="w-full py-4 border-2 border-secondary-fixed-dim/30 text-secondary-fixed-dim font-bold rounded-xl flex items-center justify-center gap-3 hover:bg-secondary-fixed-dim hover:text-on-secondary transition-all">
+<span class="material-symbols-outlined">analytics</span>
+                            Detailed DLS Projection
+                        </button>
+</div>
+</div>
+<!-- Mini Insight Card -->
+<div class="glass-card rounded-2xl p-6 bg-gradient-to-br from-[#161B2D] to-[#0A0E1A]">
+<div class="flex gap-4">
+<div class="flex-shrink-0 w-12 h-12 bg-on-tertiary-fixed-variant/20 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary-fixed-dim">tips_and_updates</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface mb-1">Analyst Insight</h4>
+<p class="text-xs text-on-surface-variant leading-tight">Wankhede surface shows slight dryness. Spinners might find more purchase than usual in the middle overs.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer / Global Stats -->
+<footer class="mt-12 py-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-tertiary pulse-live"></div>
+<p class="text-[10px] font-label-caps tracking-widest text-on-surface-variant">CONNECTED TO GLOBAL SPORTS FEED v4.2.1</p>
+</div>
+<div class="flex gap-8">
+<a class="text-[10px] font-label-caps text-on-surface-variant hover:text-on-surface transition-colors" href="#">PRIVACY POLICY</a>
+<a class="text-[10px] font-label-caps text-on-surface-variant hover:text-on-surface transition-colors" href="#">API DOCUMENTATION</a>
+<a class="text-[10px] font-label-caps text-on-surface-variant hover:text-on-surface transition-colors" href="#">SYSTEM STATUS</a>
+</div>
+<div class="text-[10px] font-label-caps text-on-surface-variant/40">
+                © 2024 CRICPREDICT PRO. ALL RIGHTS RESERVED.
+            </div>
+</footer>
+</main>
+<!-- Interactive Layer / Floating Elements -->
+<div class="fixed bottom-6 right-6 z-50 flex flex-col gap-4">
+<button class="w-14 h-14 bg-secondary-container text-on-secondary-container rounded-full flex items-center justify-center shadow-2xl shadow-secondary-container/40 hover:scale-110 active:scale-95 transition-all" id="ai-assistant-toggle">
+<span class="material-symbols-outlined text-3xl">smart_toy</span>
+</button>
+</div>
+<script>
+        // Simple interactivity for the dashboard
+        document.addEventListener('DOMContentLoaded', () => {
+            const refreshBtn = document.querySelector('button.material-symbols-outlined');
+            refreshBtn.addEventListener('click', () => {
+                refreshBtn.style.transform = 'rotate(360deg)';
+                setTimeout(() => {
+                    refreshBtn.style.transform = 'rotate(0deg)';
+                }, 500);
+            });
+
+            // Mocking live data updates
+            setInterval(() => {
+                const liveElements = document.querySelectorAll('.pulse-live');
+                liveElements.forEach(el => {
+                    el.classList.add('brightness-150');
+                    setTimeout(() => el.classList.remove('brightness-150'), 500);
+                });
+            }, 5000);
+        });
+    </script>
+</body></html>
